@@ -52,6 +52,12 @@ def predict_image(img_path):
 
     for cnt in contours:
         x, y, w, h = cv2.boundingRect(cnt)
+        aspect = w / h
+
+        # Фильтр по пропорции цифры (ширина/высота ~ 0.5 ± 0.3)
+        if not (0.25 < aspect < 0.8):
+            continue
+
         roi = orig[y:y+h, x:x+w]
         tensor = preprocess_digit(roi)
 
@@ -66,7 +72,8 @@ def predict_image(img_path):
         text_lines = [
             f"Digit: {pred}",
             f"Prob: {max_prob:.2f}",
-            f"Size: {w}x{h}"
+            f"Size: {w}x{h}",
+            f"Aspect: {aspect:.2f}"
         ]
         draw_text_vertical(roi_display, text_lines, x=5, y=20, line_height=25)
         roi_displays.append(roi_display)
@@ -95,4 +102,4 @@ def predict_image(img_path):
 
 
 if __name__ == "__main__":
-    predict_image("house_number.png")
+    predict_image("2.jpg")

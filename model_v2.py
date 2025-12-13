@@ -3,7 +3,7 @@ import torch.nn as nn
 import torch.nn.functional as F
 
 class SVHNCNN(nn.Module):
-    def __init__(self, num_classes = 11):
+    def __init__(self, num_classes = 10):
         super().__init__()
 
         self.conv_layers = nn.Sequential(
