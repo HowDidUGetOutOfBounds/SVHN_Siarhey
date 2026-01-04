@@ -3,3 +3,5 @@ google/data/
 google/train/
 google/test/
 google/extra/
+/google/checkpoints/
+/etalon_classifier/model_407000.onnx
