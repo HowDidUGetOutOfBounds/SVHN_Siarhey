@@ -102,4 +102,4 @@ def predict_image(img_path):
 
 
 if __name__ == "__main__":
-    predict_image("2.jpg")
+    predict_image("fifty_seven.png")

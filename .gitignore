@@ -1,0 +1,5 @@
+# Ignore data folders
+google/data/
+google/train/
+google/test/
+google/extra/
