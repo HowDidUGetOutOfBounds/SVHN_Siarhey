@@ -1,3 +1,10 @@
+# Datasets
+*.mat
+
+# Models / checkpoints
+*.pth
+*.onnx
+
 # Ignore data folders
 google/data/
 google/train/
